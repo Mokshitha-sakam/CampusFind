@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <header>
+        <h1>CampusFind</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="items.html">Browse Items</a>
+            <a href="report.html">Report Item</a>
+            <a href="my-reports.html">My Reports</a>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="dashboard-tag">STUDENT PORTAL</span>
+                <h2 id="welcome">Welcome to CampusFind!</h2>
+                <p>Your campus community is here to help you reconnect with your belongings.</p>
+            </div>
+            <div class="welcome-illustration">??</div>
+        </section>
+
+        <section class="dashboard-section">
+            <div class="dashboard-heading">
+                <div>
+                    <span>YOUR WORKSPACE</span>
+                    <h2>Quick Actions</h2>
+                    <p>Choose what you would like to do today.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <a href="report.html" class="dashboard-card">
+                    <div class="dashboard-card-icon purple">??</div>
+                    <h3>Report an Item</h3>
+                    <p>Submit details about something you lost or found on campus.</p>
+                    <span>Start reporting ?</span>
+                </a>
+
+                <a href="items.html" class="dashboard-card">
+                    <div class="dashboard-card-icon blue">??</div>
+                    <h3>Browse Items</h3>
+                    <p>Explore lost and found reports submitted by other students.</p>
+                    <span>Explore listings ?</span>
+                </a>
+
+                <a href="my-reports.html" class="dashboard-card">
+                    <div class="dashboard-card-icon green">??</div>
+                    <h3>My Reports</h3>
+                    <p>View and manage the items you have reported.</p>
+                    <span>Manage reports ?</span>
+                </a>
+
+                <a href="index.html" class="dashboard-card">
+                    <div class="dashboard-card-icon orange">??</div>
+                    <h3>Home Page</h3>
+                    <p>Return to the CampusFind homepage and explore the portal.</p>
+                    <span>Go to home ?</span>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="dashboard-help">
+            <div>
+                <span class="dashboard-tag">CAMPUS COMMUNITY</span>
+                <h2>Every report can make a difference.</h2>
+                <p>When you find something, report it. When you lose something, search for it. Help make your campus a better place.</p>
+            </div>
+            <a href="items.html" class="dashboard-help-btn">Find an Item ?</a>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <h2>CampusFind</h2>
+        <p>A student-focused Lost and Found Portal.</p>
+        <small>© 2026 CampusFind. Built for the campus community.</small>
+    </footer>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

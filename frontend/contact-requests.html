@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Requests | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="my-reports-page">
+
+<header class="my-reports-header">
+    <a href="index.html" class="brand">CampusFind</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="report.html">Report Item</a>
+        <a href="items.html">Browse Items</a>
+        <a href="my-reports.html">My Reports</a>
+        <a href="contact-requests.html" class="active">Contact Requests</a>
+    </nav>
+</header>
+
+<main class="my-reports-container">
+    <section class="my-reports-hero">
+        <div>
+            <span class="my-reports-tag">STUDENT COMMUNICATION</span>
+            <h1>Contact Requests</h1>
+            <p>See messages from students interested in your reported items.</p>
+        </div>
+    </section>
+
+    <section class="my-reports-content">
+        <div class="my-reports-heading">
+            <div>
+                <h2>Received Requests</h2>
+                <p>Messages sent by other students.</p>
+            </div>
+            <button id="refreshRequests" class="my-refresh-btn">Refresh</button>
+        </div>
+
+        <div id="requestsList" class="my-items-grid">
+            <p>Loading contact requests...</p>
+        </div>
+    </section>
+</main>
+
+<script src="contact-requests.js"></script>
+</body>
+</html>

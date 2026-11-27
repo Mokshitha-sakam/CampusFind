@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="browse-page">
+
+    <header>
+        <h1>CampusFind</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Item</a>
+            <a href="my-reports.html">My Reports</a>
+        </nav>
+    </header>
+
+    <main class="browse-container">
+
+        <section class="browse-hero">
+            <span>THE CAMPUS COMMUNITY</span>
+            <h2>Lost something? Found something?</h2>
+            <p>Search reported items and help belongings find their way home.</p>
+            <a href="report.html" class="browse-report-btn">+ Report an Item</a>
+        </section>
+
+        <section class="browse-content">
+
+            <div class="browse-heading">
+                <div>
+                    <span>ITEM DIRECTORY</span>
+                    <h2>Explore Reports</h2>
+                    <p>Discover lost and found items reported by students.</p>
+                </div>
+            </div>
+
+            <div class="filter-panel">
+                <div class="search-wrapper">
+                    <label for="searchInput">Search items</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search by item name or description..."
+                    >
+                </div>
+
+                <div class="filter-fields">
+                    <div>
+                        <label for="typeFilter">Report Type</label>
+                        <select id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="Lost">Lost</option>
+                            <option value="Found">Found</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="categoryFilter">Category</label>
+                        <select id="categoryFilter">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="ID Cards">ID Cards</option>
+                            <option value="Books">Books</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-buttons">
+                    <button id="filterBtn">Apply Filters</button>
+                    <button id="clearFiltersBtn" class="clear-filter-btn">Clear Filters</button>
+                </div>
+            </div>
+
+            <div class="results-heading">
+                <div>
+                    <h3>Reported Items</h3>
+                    <span id="resultsCount">Loading items...</span>
+                </div>
+
+                <div>
+                    <label for="sortFilter">Sort by date:</label>
+                    <select id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="itemsList" class="items-grid">
+                <p>Loading items...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <h2>CampusFind</h2>
+        <p>A student-focused Lost and Found Portal.</p>
+        <small>© 2026 CampusFind. Built for the campus community.</small>
+    </footer>
+
+    <script src="items.js"></script>
+</body>
+</html>
+

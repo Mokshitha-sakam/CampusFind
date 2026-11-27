@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item | CampusFind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="report-page">
+
+<header class="report-header">
+    <a href="index.html" class="report-brand">CampusFind</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="report.html" class="active">Report Item</a>
+        <a href="items.html">Browse Items</a>
+        <a href="my-reports.html">My Reports</a>
+    </nav>
+</header>
+
+<main class="report-container">
+    <section class="report-intro">
+        <span class="report-label">CAMPUS COMMUNITY</span>
+        <h1>Report a Lost or Found Item</h1>
+        <p>Help reunite lost belongings with their owners. Share the details below.</p>
+    </section>
+
+    <section class="report-form-card">
+        <div class="report-form-heading">
+            <h2>Item Information</h2>
+            <p>Fields marked with * are required.</p>
+        </div>
+
+        <form id="itemForm" enctype="multipart/form-data">
+
+            <div class="report-field">
+                <label for="reportType">Report Type *</label>
+                <select id="reportType" name="reportType" required>
+                    <option value="">Choose report type</option>
+                    <option value="Lost">I Lost an Item</option>
+                    <option value="Found">I Found an Item</option>
+                </select>
+            </div>
+
+            <div class="report-field">
+                <label for="title">Item Name *</label>
+                <input type="text" id="title" name="title"
+                    placeholder="Example: Black backpack" required maxlength="100">
+            </div>
+
+            <div class="report-field">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required>
+                    <option value="">Choose category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="ID Cards">ID Cards</option>
+                    <option value="Books">Books</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="report-field">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" rows="5"
+                    placeholder="Describe the item, its colour, brand or other identifying details..."
+                    required maxlength="1000"></textarea>
+            </div>
+
+            <div class="report-field">
+                <label for="location">Location *</label>
+                <input type="text" id="location" name="location"
+                    placeholder="Example: Library, Block A, Canteen" required maxlength="150">
+            </div>
+
+            <div class="report-field">
+                <label for="date">Date Lost or Found *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="report-field">
+                <label for="image">Upload Item Image</label>
+                <input type="file" id="image" name="image"
+                    accept="image/jpeg,image/png,image/webp">
+                <small>Optional. JPG, PNG or WEBP. Maximum size: 5 MB.</small>
+                <div id="imagePreview" class="report-image-preview"></div>
+            </div>
+
+            <div id="message" class="report-message" role="status"></div>
+
+            <button type="submit" class="report-submit-btn">
+                Submit Item Report
+            </button>
+
+        </form>
+    </section>
+</main>
+
+<script src="report.js"></script>
+</body>
+</html>

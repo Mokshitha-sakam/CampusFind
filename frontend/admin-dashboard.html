@@ -1,0 +1,585 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind | Admin Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --dark: #172033;
+    --muted: #788397;
+    --background: #f5f7fb;
+    --white: #ffffff;
+    --border: #e8ecf3;
+    --green: #16a36a;
+    --orange: #e99a32;
+    --red: #e05252;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--dark);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #172033;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 45px;
+}
+
+.brand span {
+    color: #818cf8;
+}
+
+.menu-label {
+    color: #8490a5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0 12px 15px;
+}
+
+.sidebar a {
+    color: #c5ccda;
+    text-decoration: none;
+    padding: 14px 13px;
+    border-radius: 10px;
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #303b59;
+    color: white;
+}
+
+.sidebar a.active {
+    border-left: 3px solid #818cf8;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-bottom p {
+    color: #9da8bc;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 15px 5px;
+}
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.profile-info strong {
+    font-size: 13px;
+    display: block;
+}
+
+.profile-info span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.welcome {
+    background: linear-gradient(115deg, #3730a3, #6366f1);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 13px;
+    color: #e0e7ff;
+    line-height: 1.7;
+}
+
+.welcome small {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 12px;
+    background: #ffffff25;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 32px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    background: white;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    min-width: 0;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #1720330b;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 17px;
+}
+
+.stat-card:nth-child(3) .stat-icon {
+    background: #e7f8ef;
+    color: var(--green);
+}
+
+.stat-card:nth-child(4) .stat-icon {
+    background: #fff3e3;
+    color: var(--orange);
+}
+
+.stat-card:nth-child(5) .stat-icon {
+    background: #fff0f0;
+    color: var(--red);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 9px;
+}
+
+.stat-card p {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 16px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #3730a3;
+    transform: translateY(-1px);
+}
+
+#logoutButton {
+    background: #303b59;
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#logoutButton:hover {
+    background: #dc4545;
+}
+
+#adminItemsContainer,
+#adminRequestsContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.my-item-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    background: #fff;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.my-item-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.my-item-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 20px;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .layout {
+        display: block;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar a {
+        margin: 0;
+        padding: 9px;
+        font-size: 12px;
+    }
+
+    .menu-label,
+    .sidebar-bottom p {
+        display: none;
+    }
+
+    .sidebar-bottom {
+        margin-top: 12px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 22px 15px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #adminItemsContainer,
+    #adminRequestsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 20px;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .profile-info {
+        display: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Campus<span>Find.</span></div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav>
+            <a href="admin-dashboard.html" class="active">▦ &nbsp; Overview</a>
+            <a href="#statistics">◫ &nbsp; Statistics</a>
+            <a href="#items">▤ &nbsp; Reported Items</a>
+            <a href="#requests">✉ &nbsp; Contact Requests</a>
+            <a href="index.html">⌂ &nbsp; Visit Website</a>
+            <a href="dashboard.html">♙ &nbsp; Student Dashboard</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="menu-label">ACCOUNT</div>
+            <p>CampusFind Administration<br>Manage your campus community.</p>
+            <button id="logoutButton">↪ &nbsp; Logout</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor and manage your campus lost and found portal.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="avatar">A</div>
+                <div class="profile-info">
+                    <strong>Administrator</strong>
+                    <span>Admin Account</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="welcome">
+            <h2>Welcome to CampusFind 👋</h2>
+            <p>Your central workspace for managing lost and found reports,<br>
+            monitoring users and reviewing contact requests.</p>
+            <small>● &nbsp; Administrator access enabled</small>
+        </section>
+
+        <section id="statistics">
+            <div class="section-heading">
+                <div>
+                    <h2>Platform Statistics</h2>
+                    <p>A quick overview of CampusFind activity.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <h3>Total Users</h3>
+                    <p id="totalUsers">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <h3>Total Items</h3>
+                    <p id="totalItems">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">◉</div>
+                    <h3>Active Items</h3>
+                    <p id="activeItems">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <h3>Resolved Items</h3>
+                    <p id="resolvedItems">—</p>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon">✉</div>
+                    <h3>Total Requests</h3>
+                    <p id="totalRequests">—</p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="items">
+            <div class="section-heading">
+                <div>
+                    <h2>Reported Items</h2>
+                    <p>All lost and found reports submitted by students.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Items Management</h2>
+                        <p>Recently submitted reports</p>
+                    </div>
+                    <button id="refreshItems">↻ Refresh</button>
+                </div>
+
+                <div id="adminItemsContainer">
+                    <p class="empty-message">Loading items...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="requests">
+            <div class="section-heading">
+                <div>
+                    <h2>Contact Requests</h2>
+                    <p>Review communication between students.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>Requests Management</h2>
+                        <p>All item-related contact requests</p>
+                    </div>
+                    <button id="refreshRequests">↻ Refresh</button>
+                </div>
+
+                <div id="adminRequestsContainer">
+                    <p class="empty-message">Loading requests...</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            © 2026 CampusFind | Campus Lost and Found Portal
+        </footer>
+
+    </main>
+</div>
+
+<script src="admin-dashboard.js"></script>
+</body>
+</html>
