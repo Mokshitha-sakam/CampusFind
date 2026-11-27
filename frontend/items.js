@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 
 const itemsList = document.getElementById("itemsList");
 const searchInput = document.getElementById("searchInput");
@@ -209,5 +209,6 @@ searchInput.addEventListener("keydown", event => {
 });
 
 loadItems();
+
 
 

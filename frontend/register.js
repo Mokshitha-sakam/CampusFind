@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 
 document.getElementById("registerForm").addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -32,3 +32,4 @@ document.getElementById("registerForm").addEventListener("submit", async (event)
         message.textContent = error.message;
     }
 });
+

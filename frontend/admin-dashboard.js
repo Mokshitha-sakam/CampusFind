@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 
 const token = localStorage.getItem("token");
 const user = JSON.parse(localStorage.getItem("user") || "null");
@@ -246,3 +246,4 @@ if (token && user?.role === "admin") {
     loadAdminItems();
     loadAdminRequests();
 }
+

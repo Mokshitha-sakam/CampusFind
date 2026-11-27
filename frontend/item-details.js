@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 const itemDetails = document.getElementById("itemDetails");
 
 async function loadItemDetails() {
@@ -101,3 +101,4 @@ function displayItem(item) {
 }
 
 loadItemDetails();
+

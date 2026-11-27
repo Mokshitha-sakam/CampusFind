@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 const token = localStorage.getItem("token");
 
 const claimsContainer = document.getElementById("claimsContainer");
@@ -112,3 +112,4 @@ async function updateClaim(requestId, status) {
 refreshButton.addEventListener("click", loadClaims);
 
 loadClaims();
+

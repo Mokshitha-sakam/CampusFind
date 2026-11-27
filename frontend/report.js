@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 
 const itemForm = document.getElementById("itemForm");
 const message = document.getElementById("message");
@@ -74,3 +74,4 @@ itemForm.addEventListener("submit", async (event) => {
         submitButton.textContent = "Submit Item Report";
     }
 });
+

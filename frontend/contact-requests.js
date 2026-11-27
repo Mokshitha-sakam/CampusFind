@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 const token = localStorage.getItem("token");
 
 const requestsList = document.getElementById("requestsList");
@@ -77,3 +77,4 @@ document.getElementById("refreshRequests")
     .addEventListener("click", loadRequests);
 
 loadRequests();
+

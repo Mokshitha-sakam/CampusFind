@@ -1,4 +1,4 @@
-﻿const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://campusfind-kvau.onrender.com";
 const token = localStorage.getItem("token");
 
 const itemsList = document.getElementById("myItemsList");
@@ -190,3 +190,4 @@ async function deleteItem(id) {
 refreshBtn.addEventListener("click", loadMyReports);
 
 loadMyReports();
+
