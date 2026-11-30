@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -440,51 +441,91 @@ button:hover {
 <div class="layout">
 
     <aside class="sidebar">
+
         <div class="brand">Campus<span>Find.</span></div>
 
         <div class="menu-label">MAIN MENU</div>
 
         <nav>
-            <a href="admin-dashboard.html" class="active">▦ &nbsp; Overview</a>
-            <a href="#statistics">◫ &nbsp; Statistics</a>
-            <a href="#items">▤ &nbsp; Reported Items</a>
-            <a href="#requests">✉ &nbsp; Contact Requests</a>
-            <a href="index.html">⌂ &nbsp; Visit Website</a>
-            <a href="dashboard.html">♙ &nbsp; Student Dashboard</a>
+            <a href="admin-dashboard.html" class="active">
+                ▦ &nbsp; Admin Dashboard
+            </a>
+
+            <a href="#statistics">
+                ◫ &nbsp; Statistics
+            </a>
+
+            <a href="#items">
+                ▤ &nbsp; Reported Items
+            </a>
+
+            <a href="#requests">
+                ✉ &nbsp; Contact Requests
+            </a>
+
+            <a href="dashboard.html">
+                ♙ &nbsp; Student Dashboard
+            </a>
+
+            <a href="index.html">
+                ⌂ &nbsp; Visit Website
+            </a>
         </nav>
 
         <div class="sidebar-bottom">
+
             <div class="menu-label">ACCOUNT</div>
-            <p>CampusFind Administration<br>Manage your campus community.</p>
-            <button id="logoutButton">↪ &nbsp; Logout</button>
+
+            <p>
+                CampusFind Administration<br>
+                Manage your campus community.
+            </p>
+
+            <button id="logoutButton">
+                ↪ &nbsp; Logout
+            </button>
+
         </div>
+
     </aside>
 
     <main class="main">
 
         <div class="topbar">
+
             <div>
                 <h1>Dashboard Overview</h1>
                 <p>Monitor and manage your campus lost and found portal.</p>
             </div>
 
             <div class="admin-profile">
+
                 <div class="avatar">A</div>
+
                 <div class="profile-info">
                     <strong>Administrator</strong>
                     <span>Admin Account</span>
                 </div>
+
             </div>
+
         </div>
 
         <section class="welcome">
+
             <h2>Welcome to CampusFind 👋</h2>
-            <p>Your central workspace for managing lost and found reports,<br>
-            monitoring users and reviewing contact requests.</p>
+
+            <p>
+                Your central workspace for managing lost and found reports,<br>
+                monitoring users and reviewing contact requests.
+            </p>
+
             <small>● &nbsp; Administrator access enabled</small>
+
         </section>
 
         <section id="statistics">
+
             <div class="section-heading">
                 <div>
                     <h2>Platform Statistics</h2>
@@ -525,9 +566,11 @@ button:hover {
                 </article>
 
             </div>
+
         </section>
 
         <section id="items">
+
             <div class="section-heading">
                 <div>
                     <h2>Reported Items</h2>
@@ -536,21 +579,26 @@ button:hover {
             </div>
 
             <div class="panel">
+
                 <div class="panel-header">
                     <div>
                         <h2>Items Management</h2>
                         <p>Recently submitted reports</p>
                     </div>
+
                     <button id="refreshItems">↻ Refresh</button>
                 </div>
 
                 <div id="adminItemsContainer">
                     <p class="empty-message">Loading items...</p>
                 </div>
+
             </div>
+
         </section>
 
         <section id="requests">
+
             <div class="section-heading">
                 <div>
                     <h2>Contact Requests</h2>
@@ -559,18 +607,22 @@ button:hover {
             </div>
 
             <div class="panel">
+
                 <div class="panel-header">
                     <div>
                         <h2>Requests Management</h2>
                         <p>All item-related contact requests</p>
                     </div>
+
                     <button id="refreshRequests">↻ Refresh</button>
                 </div>
 
                 <div id="adminRequestsContainer">
                     <p class="empty-message">Loading requests...</p>
                 </div>
+
             </div>
+
         </section>
 
         <footer class="footer">
@@ -578,8 +630,10 @@ button:hover {
         </footer>
 
     </main>
+
 </div>
 
 <script src="admin-dashboard.js"></script>
+
 </body>
 </html>
