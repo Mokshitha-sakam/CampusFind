@@ -1,3 +1,4 @@
+
 const API_URL = "https://campusfind-kvau.onrender.com";
 
 document.getElementById("loginForm").addEventListener("submit", async (event) => {
@@ -14,7 +15,9 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
     try {
         const response = await fetch(`${API_URL}/api/auth/login`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json"
+            },
             body: JSON.stringify(body)
         });
 
@@ -27,10 +30,14 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
         localStorage.setItem("token", result.token);
         localStorage.setItem("user", JSON.stringify(result.user));
 
-        window.location.href = "report.html";
+        // Redirect according to the user's role
+        if (result.user.role === "admin") {
+            window.location.href = "admin-dashboard.html";
+        } else {
+            window.location.href = "dashboard.html";
+        }
 
     } catch (error) {
         message.textContent = error.message;
     }
 });
-
