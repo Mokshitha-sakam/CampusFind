@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,16 +6,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard | CampusFind</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .admin-access {
+            display: none;
+            margin: 20px 0;
+            padding: 20px;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-radius: 14px;
+        }
+
+        .admin-access h3 {
+            color: #3730a3;
+            margin-bottom: 8px;
+        }
+
+        .admin-access p {
+            margin-bottom: 12px;
+        }
+
+        .admin-access a {
+            display: inline-block;
+            background: #4f46e5;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .admin-access a:hover {
+            background: #3730a3;
+        }
+
+        .admin-nav-link {
+            display: none;
+            color: #4f46e5;
+            font-weight: 700;
+        }
+    </style>
 </head>
+
 <body class="dashboard-page">
 
     <header>
         <h1>CampusFind</h1>
+
         <nav>
             <a href="index.html">Home</a>
             <a href="items.html">Browse Items</a>
             <a href="report.html">Report Item</a>
             <a href="my-reports.html">My Reports</a>
+
+            <a href="admin-dashboard.html"
+               id="adminNavLink"
+               class="admin-nav-link">
+                Admin Dashboard
+            </a>
+
             <button id="logoutBtn" class="logout-btn">Logout</button>
         </nav>
     </header>
@@ -23,14 +73,23 @@
 
         <section class="dashboard-welcome">
             <div>
-                <span class="dashboard-tag">STUDENT PORTAL</span>
+                <span class="dashboard-tag" id="portalLabel">STUDENT PORTAL</span>
                 <h2 id="welcome">Welcome to CampusFind!</h2>
                 <p>Your campus community is here to help you reconnect with your belongings.</p>
             </div>
-            <div class="welcome-illustration">??</div>
+
+            <div class="welcome-illustration">🎒</div>
+        </section>
+
+        <!-- Visible only to admin accounts -->
+        <section class="admin-access" id="adminAccess">
+            <h3>Administrator Access</h3>
+            <p>You are logged in as an administrator. You can manage the entire CampusFind platform.</p>
+            <a href="admin-dashboard.html">Open Admin Dashboard →</a>
         </section>
 
         <section class="dashboard-section">
+
             <div class="dashboard-heading">
                 <div>
                     <span>YOUR WORKSPACE</span>
@@ -42,31 +101,31 @@
             <div class="dashboard-grid">
 
                 <a href="report.html" class="dashboard-card">
-                    <div class="dashboard-card-icon purple">??</div>
+                    <div class="dashboard-card-icon purple">📝</div>
                     <h3>Report an Item</h3>
                     <p>Submit details about something you lost or found on campus.</p>
-                    <span>Start reporting ?</span>
+                    <span>Start reporting →</span>
                 </a>
 
                 <a href="items.html" class="dashboard-card">
-                    <div class="dashboard-card-icon blue">??</div>
+                    <div class="dashboard-card-icon blue">🔍</div>
                     <h3>Browse Items</h3>
                     <p>Explore lost and found reports submitted by other students.</p>
-                    <span>Explore listings ?</span>
+                    <span>Explore listings →</span>
                 </a>
 
                 <a href="my-reports.html" class="dashboard-card">
-                    <div class="dashboard-card-icon green">??</div>
+                    <div class="dashboard-card-icon green">📋</div>
                     <h3>My Reports</h3>
                     <p>View and manage the items you have reported.</p>
-                    <span>Manage reports ?</span>
+                    <span>Manage reports →</span>
                 </a>
 
                 <a href="index.html" class="dashboard-card">
-                    <div class="dashboard-card-icon orange">??</div>
+                    <div class="dashboard-card-icon orange">🏠</div>
                     <h3>Home Page</h3>
                     <p>Return to the CampusFind homepage and explore the portal.</p>
-                    <span>Go to home ?</span>
+                    <span>Go to home →</span>
                 </a>
 
             </div>
@@ -78,7 +137,8 @@
                 <h2>Every report can make a difference.</h2>
                 <p>When you find something, report it. When you lose something, search for it. Help make your campus a better place.</p>
             </div>
-            <a href="items.html" class="dashboard-help-btn">Find an Item ?</a>
+
+            <a href="items.html" class="dashboard-help-btn">Find an Item →</a>
         </section>
 
     </main>
@@ -86,9 +146,10 @@
     <footer class="site-footer">
         <h2>CampusFind</h2>
         <p>A student-focused Lost and Found Portal.</p>
-        <small>� 2026 CampusFind. Built for the campus community.</small>
+        <small>© 2026 CampusFind. Built for the campus community.</small>
     </footer>
 
     <script src="dashboard.js"></script>
+
 </body>
 </html>
